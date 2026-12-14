@@ -649,6 +649,14 @@ select {
     color: #ffb4c2;
 }
 
+.game-logo {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 0 15px #0891b2);
+}
+
 
 /* INSTRUCTIONS */
 
