@@ -1,0 +1,734 @@
+
+/* COMMON STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    background: #080d17;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.gold {
+    color: #facc15;
+}
+
+.red {
+    color: #ff3355;
+}
+
+.muted {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+button {
+    padding: 15px;
+    background: #131e2e;
+    color: white;
+    border: 1px solid #334155;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    touch-action: manipulation;
+}
+
+button:hover:not(:disabled) {
+    background: #22d3ee;
+    color: black;
+    transform: scale(1.03);
+    box-shadow: 0 0 18px #0891b2;
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+.primary {
+    background: #22d3ee;
+    color: #080d17;
+}
+
+.back-menu,
+#customBack {
+    width: min(300px, 100%);
+}
+
+
+/* ANIMATED ROAD */
+
+.road {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 100%;
+    background: #161e2b;
+    border-left: 4px solid #22d3ee;
+    border-right: 4px solid #22d3ee;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.road::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 5px;
+    height: 100%;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        white 0px,
+        white 50px,
+        transparent 50px,
+        transparent 100px
+    );
+
+    animation: movingRoad 0.5s linear infinite;
+}
+
+@keyframes movingRoad {
+
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 0 100px;
+    }
+
+}
+
+
+/* MAIN MENU */
+
+.main-menu {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    text-align: center;
+}
+
+h1 {
+    font-size: clamp(32px, 7vw, 65px);
+    font-style: italic;
+    color: #22d3ee;
+    text-shadow: 0 0 25px #0891b2;
+}
+
+.tagline {
+    color: lightgray;
+    font-size: 13px;
+    letter-spacing: 5px;
+    margin-top: 12px;
+}
+
+.player-stats {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+    width: min(480px, 100%);
+}
+
+.stat-box {
+    flex: 1;
+    min-width: 0;
+    padding: 16px 10px;
+    background: #131e2e;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.stat-box p {
+    font-size: 11px;
+    color: lightgray;
+    margin-bottom: 10px;
+}
+
+.stat-box h2 {
+    font-size: 25px;
+    overflow-wrap: anywhere;
+}
+
+#totalScore,
+#recordTotal {
+    color: #22d3ee;
+}
+
+#bestScore,
+#recordBest {
+    color: #4ade80;
+}
+
+#totalCoins,
+#recordCoins {
+    color: #facc15;
+}
+
+#currentCar {
+    margin-top: 18px;
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: min(280px, 100%);
+    margin-top: 25px;
+}
+
+footer {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+
+/* COMMON SCREENS */
+
+.page-screen {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.screen-title {
+    font-size: clamp(28px, 6vw, 45px);
+    color: #22d3ee;
+    font-style: italic;
+    text-shadow: 0 0 20px #0891b2;
+}
+
+.panel {
+    background: #131e2e;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 22px;
+    width: min(420px, 100%);
+}
+
+
+/* GARAGE */
+
+#car-list {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(175px, 1fr));
+
+    gap: 15px;
+    width: min(1000px, 100%);
+}
+
+.car-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 12px;
+    background: #131e2e;
+    border: 1px solid #334155;
+    border-radius: 12px;
+}
+
+.car-card.selected {
+    border-color: #22d3ee;
+    box-shadow: 0 0 15px #0891b255;
+}
+
+.car-preview {
+    width: 90px;
+    height: 128px;
+}
+
+.car-card h3 {
+    font-size: 18px;
+}
+
+.car-card p {
+    font-size: 13px;
+}
+
+.car-card button {
+    width: 100%;
+    font-size: 12px;
+    padding: 12px 8px;
+}
+
+.car-card button:first-of-type {
+    margin-top: auto;
+}
+
+.car-performance {
+    width: 100%;
+    text-align: left;
+}
+
+.performance-track {
+    height: 6px;
+    background: #334155;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 6px 0 12px;
+}
+
+.performance-fill {
+    height: 100%;
+    background: #22d3ee;
+}
+
+#garageMessage,
+#customMessage,
+#rewardMessage {
+    min-height: 20px;
+    color: #22d3ee;
+    font-size: 14px;
+}
+
+
+/* CUSTOMIZATION */
+
+#customPreview {
+    background: #131e2e;
+    border: 1px solid #334155;
+    border-radius: 12px;
+}
+
+#colourOptions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.colour-button {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 2px solid white;
+    border-radius: 50%;
+}
+
+.colour-button:hover:not(:disabled) {
+    outline: 2px solid #22d3ee;
+}
+
+#upgrade-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: min(420px, 100%);
+}
+
+.upgrade-card {
+    background: #131e2e;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: left;
+}
+
+.upgrade-card p {
+    margin: 10px 0;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.upgrade-card button {
+    width: 100%;
+}
+
+
+/* GAME SCREEN */
+
+#game-screen {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    width: min(360px, 100%);
+    font-size: 16px;
+    font-weight: bold;
+    color: #22d3ee;
+}
+
+#speed {
+    color: white;
+    white-space: nowrap;
+}
+
+#speed.braking {
+    color: #ff3355;
+}
+
+.race-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: min(360px, 100%);
+    gap: 10px;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+#pause {
+    padding: 7px 10px;
+    font-size: 11px;
+}
+
+.canvas-container {
+    position: relative;
+    width: min(360px, 100%);
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 2px solid #22d3ee;
+    border-radius: 6px;
+    background: #292e37;
+    box-shadow: 0 0 20px #0891b2;
+}
+
+
+/* GAME CONTROLS */
+
+.game-controls {
+    display: flex;
+    gap: 7px;
+    width: min(360px, 100%);
+}
+
+.game-controls button {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    padding: 15px 5px;
+    user-select: none;
+    touch-action: none;
+}
+
+#left,
+#right {
+    font-size: 20px;
+}
+
+#nitro {
+    color: #22d3ee;
+}
+
+#nitro:hover:not(:disabled) {
+    color: black;
+}
+
+
+/* BRAKE BUTTON */
+
+#brake {
+    background: #7f1d1d;
+    border-color: #ef4444;
+    color: white;
+}
+
+#brake:hover:not(:disabled) {
+    background: #991b1b;
+    color: white;
+    box-shadow: 0 0 12px #ef4444;
+}
+
+#brake.active {
+    background: #ef4444;
+    box-shadow: 0 0 18px #ff3355;
+}
+
+#back {
+    width: min(360px, 100%);
+}
+
+
+/* PAUSE AND GAME OVER */
+
+.game-overlay {
+    position: absolute;
+    inset: 2px;
+    background: rgba(4, 9, 18, 0.93);
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    text-align: center;
+    overflow-y: auto;
+}
+
+.game-overlay h2 {
+    font-size: 29px;
+}
+
+.game-overlay button {
+    width: 100%;
+    max-width: 260px;
+    padding: 12px;
+    font-size: 13px;
+}
+
+.game-overlay p {
+    font-size: 14px;
+}
+
+#saveStatus {
+    color: #4ade80;
+    font-size: 12px;
+}
+
+#adMessage {
+    color: #facc15;
+    font-size: 12px;
+}
+
+
+/* DAILY REWARDS */
+
+.reward-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.reward-coin {
+    width: 90px;
+    height: 90px;
+    background: #facc15;
+    color: #a16207;
+    border: 5px solid #ca8a04;
+    border-radius: 50%;
+    font-size: 45px;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 25px #facc1555;
+}
+
+
+/* MY RECORDS */
+
+.records-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: min(480px, 100%);
+}
+
+.records-table {
+    width: min(600px, 100%);
+}
+
+.record-row {
+    display: grid;
+    grid-template-columns: 42px 1fr 50px 75px;
+    align-items: center;
+    gap: 8px;
+    background: #131e2e;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 14px 10px;
+    margin-bottom: 8px;
+    text-align: left;
+    font-size: 13px;
+}
+
+.record-row > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.record-row > :last-child {
+    text-align: right;
+}
+
+.record-heading {
+    background: transparent;
+    color: #94a3b8;
+    border: none;
+    font-size: 11px;
+}
+
+.rank {
+    color: #22d3ee;
+    font-weight: bold;
+}
+
+#leaderboard-list .record-row:first-child {
+    border-color: #facc15;
+}
+
+
+/* SETTINGS */
+
+.settings-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+}
+
+.setting-row input {
+    width: 22px;
+    height: 22px;
+    accent-color: #22d3ee;
+}
+
+select {
+    background: #080d17;
+    color: white;
+    padding: 8px;
+    border: 1px solid #334155;
+    border-radius: 5px;
+}
+
+.danger-button {
+    background: #451525;
+    border-color: #ff3355;
+    color: #ffb4c2;
+}
+
+
+/* INSTRUCTIONS */
+
+.instructions-panel {
+    text-align: left;
+    line-height: 1.6;
+}
+
+.instructions-panel h3 {
+    color: #22d3ee;
+    margin: 15px 0 10px;
+}
+
+.instructions-panel p {
+    color: #d1d5db;
+    font-size: 14px;
+    margin: 7px 0;
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 480px) {
+
+    h1 {
+        font-size: 35px;
+    }
+
+    .tagline {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .main-menu {
+        padding: 18px;
+    }
+
+    .player-stats {
+        gap: 7px;
+    }
+
+    .stat-box {
+        padding: 12px 5px;
+    }
+
+    .stat-box h2 {
+        font-size: 20px;
+    }
+
+    .stat-box p {
+        font-size: 9px;
+    }
+
+    .game-header {
+        font-size: 14px;
+    }
+
+    .game-overlay {
+        gap: 8px;
+    }
+
+    .game-overlay h2 {
+        font-size: 25px;
+    }
+
+    #car-list {
+        grid-template-columns:
+            repeat(auto-fit, minmax(135px, 1fr));
+    }
+
+    .record-row {
+        grid-template-columns: 32px 1fr 42px 60px;
+        font-size: 12px;
+        gap: 5px;
+    }
+
+    button {
+        padding: 13px;
+    }
+
+}
+
+

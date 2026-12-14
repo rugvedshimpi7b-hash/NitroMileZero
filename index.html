@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Nitro Mile Zero</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="road"></div>
+
+    <!-- MAIN MENU -->
+
+    <main class="main-menu">
+
+        <h1>NITRO MILE ZERO</h1>
+
+        <p class="tagline">THE ROAD NEVER ENDS</p>
+
+        <div class="player-stats">
+
+            <div class="stat-box">
+                <p>TOTAL SCORE</p>
+                <h2 id="totalScore">0</h2>
+            </div>
+
+            <div class="stat-box">
+                <p>BEST SCORE</p>
+                <h2 id="bestScore">0</h2>
+            </div>
+
+            <div class="stat-box">
+                <p>TOTAL COINS</p>
+                <h2 id="totalCoins">0</h2>
+            </div>
+
+        </div>
+
+        <p id="currentCar"></p>
+
+        <div class="menu-buttons">
+
+            <button id="play" class="primary">
+                PLAY GAME
+            </button>
+
+            <button id="garage">GARAGE</button>
+
+            <button id="daily">DAILY REWARD</button>
+
+            <button id="leaderboard">MY RECORDS</button>
+
+            <button id="settings">SETTINGS</button>
+
+            <button id="instructions">HOW TO PLAY</button>
+
+        </div>
+
+        <footer>
+            Developed by Rugved Shimpi
+        </footer>
+
+    </main>
+
+
+    <!-- GARAGE -->
+
+    <section id="garage-screen"
+             class="page-screen" hidden>
+
+        <h2 class="screen-title">CAR GARAGE</h2>
+
+        <p class="gold">
+            Available Coins:
+            <strong id="garageCoins">0</strong>
+        </p>
+
+        <div id="car-list"></div>
+
+        <p id="garageMessage" role="status"></p>
+
+        <button class="back-menu">MAIN MENU</button>
+
+    </section>
+
+
+    <!-- CUSTOMIZATION -->
+
+    <section id="custom-screen"
+             class="page-screen" hidden>
+
+        <h2 class="screen-title">CUSTOMIZE CAR</h2>
+
+        <h3 id="customCarName"></h3>
+
+        <p class="gold">
+            Available Coins:
+            <span id="customCoins">0</span>
+        </p>
+
+        <canvas id="customPreview"
+                width="150"
+                height="190">
+        </canvas>
+
+        <div class="panel">
+
+            <h3>CAR COLOUR</h3>
+
+            <div id="colourOptions"></div>
+
+            <p>Custom paint: 10 coins</p>
+
+        </div>
+
+        <div id="upgrade-list"></div>
+
+        <p id="customMessage" role="status"></p>
+
+        <button id="customBack">BACK TO GARAGE</button>
+
+    </section>
+
+
+    <!-- GAME SCREEN -->
+
+    <section id="game-screen" hidden>
+
+        <div class="game-header">
+
+            <p>Score: <span id="score">0</span></p>
+
+            <p id="speed">96 km/h</p>
+
+            <p class="gold">
+                Coins: <span id="coins">0</span>
+            </p>
+
+        </div>
+
+        <div class="race-info">
+
+            <span id="environmentName">FOREST</span>
+
+            <span id="dayNight">DAY</span>
+
+            <button id="pause">PAUSE</button>
+
+        </div>
+
+        <div class="canvas-container">
+
+            <canvas id="gameCanvas"
+                    width="360"
+                    height="550">
+            </canvas>
+
+
+            <!-- PAUSE OVERLAY -->
+
+            <div id="pauseOverlay"
+                 class="game-overlay" hidden>
+
+                <h2>GAME PAUSED</h2>
+
+                <button id="resume" class="primary">
+                    RESUME GAME
+                </button>
+
+                <button id="pauseRestart">RESTART</button>
+
+                <button class="back-menu">
+                    MAIN MENU
+                </button>
+
+            </div>
+
+
+            <!-- GAME OVER OVERLAY -->
+
+            <div id="gameOverOverlay"
+                 class="game-overlay" hidden>
+
+                <h2 class="red">GAME OVER</h2>
+
+                <p>
+                    Race Score:
+                    <strong id="finalScore">0</strong>
+                </p>
+
+                <p class="gold">
+                    Coins Collected:
+                    <strong id="finalCoins">0</strong>
+                </p>
+
+                <p>
+                    Best Score:
+                    <strong id="finalBest">0</strong>
+                </p>
+
+                <p id="saveStatus"></p>
+
+                <button id="restart" class="primary">
+                    RESTART GAME
+                </button>
+
+                <button id="reviveAd" hidden>
+                    WATCH AD — EXTRA LIFE
+                </button>
+
+                <button id="coinAd" hidden>
+                    WATCH AD — +10 COINS
+                </button>
+
+                <p id="adMessage" role="status"></p>
+
+                <button class="back-menu">
+                    MAIN MENU
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- DRIVING CONTROLS -->
+
+        <div class="game-controls">
+
+            <button id="left" aria-label="Move left">
+                ←
+            </button>
+
+            <button id="brake">
+                BRAKE
+            </button>
+
+            <button id="nitro">
+                NITRO
+            </button>
+
+            <button id="right" aria-label="Move right">
+                →
+            </button>
+
+        </div>
+
+        <button id="back" class="back-menu">
+            MAIN MENU
+        </button>
+
+    </section>
+
+
+    <!-- DAILY REWARD -->
+
+    <section id="daily-screen"
+             class="page-screen" hidden>
+
+        <h2 class="screen-title">DAILY REWARD</h2>
+
+        <div class="panel reward-panel">
+
+            <div class="reward-coin">★</div>
+
+            <h2 class="gold">25 COINS</h2>
+
+            <p>Collect your free daily reward.</p>
+
+            <button id="claimReward" class="primary">
+                CLAIM REWARD
+            </button>
+
+            <p id="rewardMessage"></p>
+
+        </div>
+
+        <button class="back-menu">MAIN MENU</button>
+
+    </section>
+
+
+    <!-- MY RECORDS -->
+
+    <section id="leaderboard-screen"
+             class="page-screen" hidden>
+
+        <h2 class="screen-title">MY RECORDS</h2>
+
+        <div class="records-stats">
+
+            <div class="stat-box">
+                <p>TOTAL SCORE</p>
+                <h2 id="recordTotal">0</h2>
+            </div>
+
+            <div class="stat-box">
+                <p>BEST SCORE</p>
+                <h2 id="recordBest">0</h2>
+            </div>
+
+            <div class="stat-box">
+                <p>COIN BALANCE</p>
+                <h2 id="recordCoins">0</h2>
+            </div>
+
+            <div class="stat-box">
+                <p>RACES TRACKED</p>
+                <h2 id="recordRaces">0</h2>
+            </div>
+
+        </div>
+
+        <h3>TOP 10 PERSONAL RECORDS</h3>
+
+        <div class="records-table">
+
+            <div class="record-row record-heading">
+
+                <span>RANK</span>
+                <span>CAR USED</span>
+                <span>COINS</span>
+                <span>SCORE</span>
+
+            </div>
+
+            <div id="leaderboard-list"></div>
+
+        </div>
+
+        <p class="muted">
+            Your personal records are saved on this device.
+        </p>
+
+        <button class="back-menu">MAIN MENU</button>
+
+    </section>
+
+
+    <!-- SETTINGS -->
+
+    <section id="settings-screen"
+             class="page-screen" hidden>
+
+        <h2 class="screen-title">SETTINGS</h2>
+
+        <div class="panel settings-panel">
+
+            <label class="setting-row">
+                Sound Effects
+                <input type="checkbox" id="soundSetting">
+            </label>
+
+            <label class="setting-row">
+                Background Music
+                <input type="checkbox" id="musicSetting">
+            </label>
+
+            <label class="setting-row">
+
+                Environment
+
+                <select id="environmentSetting">
+
+                    <option value="auto">Automatic</option>
+                    <option value="forest">Forest</option>
+                    <option value="desert">Desert</option>
+                    <option value="city">City</option>
+
+                </select>
+
+            </label>
+
+            <label class="setting-row">
+
+                Day / Night
+
+                <select id="timeSetting">
+
+                    <option value="auto">Automatic</option>
+                    <option value="day">Day</option>
+                    <option value="night">Night</option>
+
+                </select>
+
+            </label>
+
+            <button id="resetProgress" class="danger-button">
+                RESET ALL PROGRESS
+            </button>
+
+        </div>
+
+        <p class="muted">
+            Settings are saved automatically.
+        </p>
+
+        <button class="back-menu">MAIN MENU</button>
+
+    </section>
+
+
+    <!-- HOW TO PLAY -->
+
+    <section id="instructions-screen"
+             class="page-screen" hidden>
+
+        <h2 class="screen-title">HOW TO PLAY</h2>
+
+        <div class="panel instructions-panel">
+
+            <h3>CONTROLS</h3>
+
+            <p>← or A — Move Left</p>
+
+            <p>→ or D — Move Right</p>
+
+            <p>↓ or S — Hold to Brake</p>
+
+            <p>Release Brake — Automatic Acceleration</p>
+
+            <p>Space — Nitro Boost</p>
+
+            <p>P or Escape — Pause / Resume</p>
+
+            <p>Mobile — Use the on-screen buttons.</p>
+
+            <h3>TRAFFIC</h3>
+
+            <p>Traffic cars travel at different speeds.</p>
+
+            <p>Watch the indicators before cars change lanes.</p>
+
+            <p>Use the brake to avoid collisions.</p>
+
+            <h3>OBJECTIVE</h3>
+
+            <p>Survive and collect as many coins as possible.</p>
+
+            <p>Higher speeds earn more score.</p>
+
+            <p>Unlock and upgrade cars in the Garage.</p>
+
+        </div>
+
+        <button class="back-menu">MAIN MENU</button>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+
