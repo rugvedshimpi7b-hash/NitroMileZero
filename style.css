@@ -77,6 +77,259 @@ button:focus-visible {
 }
 
 
+/* Main Menu Side Coins */
+
+.main-menu {
+    position: relative;
+    overflow: hidden;
+}
+
+.side-coins {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: max(0px, calc((100% - 500px) / 2));
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    justify-items: center;
+    padding: 20px 10px;
+    gap: 15px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.left-coins {
+    left: 0;
+}
+
+.right-coins {
+    right: 0;
+}
+
+.menu-coin {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 30% 30%,
+        #fde68a,
+        #facc15 60%,
+        #ca8a04 100%
+    );
+    border: 3px solid #eab308;
+    color: #92400e;
+    font-weight: bold;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 14px #facc1566;
+    animation: coinFloat 2.4s ease-in-out infinite;
+}
+
+/* Small Coins */
+
+.menu-coin:nth-child(3n) {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+    animation-delay: 0.4s;
+}
+
+/* Large Coins */
+
+.menu-coin:nth-child(4n) {
+    width: 55px;
+    height: 55px;
+    font-size: 25px;
+    animation-delay: 0.8s;
+}
+
+.menu-coin:nth-child(5n) {
+    animation-delay: 1.2s;
+}
+
+/* Coin Animation */
+
+@keyframes coinFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+}
+
+/* Main Content */
+
+.main-menu > *:not(.side-coins) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Mobile Screen */
+
+@media (max-width: 850px) {
+
+    .side-coins {
+        display: none;
+    }
+
+}
+
+/* Left Side Positions */
+
+.left-coins .menu-coin:nth-child(1) {
+    top: 10%;
+    left: 12px;
+    animation-delay: 0s;
+}
+
+.left-coins .menu-coin:nth-child(2) {
+    top: 20%;
+    left: 35px;
+    animation-delay: 0.2s;
+}
+
+.left-coins .menu-coin:nth-child(3) {
+    top: 32%;
+    left: 8px;
+    animation-delay: 0.4s;
+}
+
+.left-coins .menu-coin:nth-child(4) {
+    top: 44%;
+    left: 30px;
+    animation-delay: 0.6s;
+}
+
+.left-coins .menu-coin:nth-child(5) {
+    top: 56%;
+    left: 10px;
+    animation-delay: 0.8s;
+}
+
+.left-coins .menu-coin:nth-child(6) {
+    top: 68%;
+    left: 34px;
+    animation-delay: 1s;
+}
+
+.left-coins .menu-coin:nth-child(7) {
+    top: 80%;
+    left: 12px;
+    animation-delay: 1.2s;
+}
+
+.left-coins .menu-coin:nth-child(8) {
+    top: 90%;
+    left: 32px;
+    animation-delay: 1.4s;
+}
+
+/* Right Side Positions */
+
+.right-coins .menu-coin:nth-child(1) {
+    top: 10%;
+    right: 12px;
+    animation-delay: 0.1s;
+}
+
+.right-coins .menu-coin:nth-child(2) {
+    top: 20%;
+    right: 35px;
+    animation-delay: 0.3s;
+}
+
+.right-coins .menu-coin:nth-child(3) {
+    top: 32%;
+    right: 8px;
+    animation-delay: 0.5s;
+}
+
+.right-coins .menu-coin:nth-child(4) {
+    top: 44%;
+    right: 30px;
+    animation-delay: 0.7s;
+}
+
+.right-coins .menu-coin:nth-child(5) {
+    top: 56%;
+    right: 10px;
+    animation-delay: 0.9s;
+}
+
+.right-coins .menu-coin:nth-child(6) {
+    top: 68%;
+    right: 34px;
+    animation-delay: 1.1s;
+}
+
+.right-coins .menu-coin:nth-child(7) {
+    top: 80%;
+    right: 12px;
+    animation-delay: 1.3s;
+}
+
+.right-coins .menu-coin:nth-child(8) {
+    top: 90%;
+    right: 32px;
+    animation-delay: 1.5s;
+}
+
+/* Coin Animation */
+
+@keyframes coinFloat {
+    0% {
+        transform: translateY(0px) scale(1);
+    }
+
+    50% {
+        transform: translateY(-8px) scale(1.06);
+    }
+
+    100% {
+        transform: translateY(0px) scale(1);
+    }
+}
+
+/* Keep Main Content Above Coins */
+
+.main-menu > *:not(.side-coins) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+
+    .side-coins {
+        width: 60px;
+    }
+
+    .menu-coin {
+        width: 30px;
+        height: 30px;
+        font-size: 15px;
+        border-width: 2px;
+    }
+
+    .left-coins {
+        left: 4px;
+    }
+
+    .right-coins {
+        right: 4px;
+    }
+
+}
+
+
 /* ANIMATED ROAD */
 
 .road {
